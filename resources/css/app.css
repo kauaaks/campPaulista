@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Paleta personalizada */
+    --color-primary: #2563eb; /* Azul moderno */
+    --color-primary-hover: #1e40af;
+    --color-secondary: #64748b; /* Cinza elegante */
+    --color-bg-light: #f8fafc;
+    --color-bg-dark: #1e293b;
+    --color-text-dark: #0f172a;
+    --color-text-light: #f1f5f9;
+}
+
+/* Tipografia mais refinada */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--color-text-dark);
+}
+
+p {
+    line-height: 1.6;
+    color: var(--color-secondary);
+}
+
+/* Botões customizados */
+button, .btn {
+    @apply px-4 py-2 rounded-xl font-medium transition-all duration-300;
+    background-color: var(--color-primary);
+    color: white;
+}
+
+button:hover, .btn:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+/* Inputs e campos */
+input, select, textarea {
+    @apply border rounded-lg px-3 py-2 w-full transition-all duration-200;
+    border-color: #cbd5e1;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* Cards e caixas */
+.card {
+    @apply p-4 rounded-2xl shadow-sm bg-white transition-all;
+}
+
+.card:hover {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* Tabelas */
+table {
+    @apply w-full text-left border-collapse;
+    background-color: white;
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+th {
+    @apply bg-gray-100 font-semibold px-4 py-2 text-gray-700;
+}
+
+td {
+    @apply px-4 py-2 text-gray-600 border-t;
+}
+
+/* Links */
+a {
+    color: var(--color-primary);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-primary-hover);
+}
+
+/* Animações suaves */
+.fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
